@@ -24,13 +24,12 @@ public class ExpenseRepository {
         boolean firstLine = true;
         try (BufferedReader br = new BufferedReader(new FileReader("expenses.csv"))) {
             while ((line = br.readLine()) != null) {
-                System.out.println("Read line: " + line);
                 if (firstLine) {
                     firstLine = false;
                     continue;
                 }
 
-                String[] fields = line.split(",");
+                String[] fields = line.split(",", 3);
                 if (fields.length >= 2) {
                     String category = fields[0];
                     double amount = Double.parseDouble(fields[1]);
