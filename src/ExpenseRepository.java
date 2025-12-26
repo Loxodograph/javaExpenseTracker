@@ -21,7 +21,6 @@ public class ExpenseRepository {
 
     public void load() {
         String note;
-        List<Expense> expenses = new ArrayList<>();
         String line;
         boolean firstLine = true;
         try (BufferedReader br = new BufferedReader(new FileReader("expenses.csv"))) {
