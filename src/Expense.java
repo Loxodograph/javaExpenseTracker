@@ -4,7 +4,7 @@ public class Expense {
     private final double amount;
     private final String note;
 
-    public Expense(String category, double amount, String note ) {
+    public Expense(String category, double amount, String note) {
         this.category = category;
         this.amount = amount;
         this.note = note;

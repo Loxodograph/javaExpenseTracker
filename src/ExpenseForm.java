@@ -10,13 +10,15 @@ public class ExpenseForm {
     JTextArea noteField = new JTextArea();
     public final SubmitButton submitButton;
     public final ResetButton resetButton;
+    public final ClearButton clearButton;
     JList<String> expenseJList;
-    DefaultListModel<String> expenseListModel;
+    DefaultListModel<String> expenseListModel = new DefaultListModel<>();
 
 
     public ExpenseForm(ExpenseTracker expenseTracker) {
         submitButton = new SubmitButton(this, expenseTracker);
         resetButton = new ResetButton(this, expenseTracker);
+        clearButton = new ClearButton(this, expenseTracker);
     }
 
 
@@ -49,11 +51,17 @@ public class ExpenseForm {
         reset.setHorizontalTextPosition(SwingConstants.LEFT);
         reset.addActionListener(resetButton);
 
+        JButton clear = new JButton("Clear");
+        clear.setBounds(0, 270, 90, 20);
+        clear.setHorizontalTextPosition(SwingConstants.LEFT);
+        clear.addActionListener(clearButton);
+
 
         leftPanel.add(category);
         leftPanel.add(amount);
         leftPanel.add(note);
         leftPanel.add(submit);
+        leftPanel.add(clear);
 
         jframe.add(leftPanel);
 
@@ -82,7 +90,7 @@ public class ExpenseForm {
         rightPanel.setSize(150, 400);
         rightPanel.setBounds(250, 0, 350, 400);
 
-        expenseListModel = new DefaultListModel<>();
+
         expenseJList = new JList<>(expenseListModel);
         JScrollPane scrollPane2 = new JScrollPane(expenseJList);
         scrollPane2.setBounds(0, 0, 350, 400);
