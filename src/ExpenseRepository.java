@@ -1,14 +1,10 @@
 import java.io.*;
 import java.util.List;
 
-public class ExpenseRepository {
-    public final ExpenseTracker expenseTracker;
-    public ExpenseRepository(ExpenseTracker expenseTracker) {
-        this.expenseTracker = expenseTracker;
-    }
+public record ExpenseRepository(ExpenseTracker expenseTracker) {
 
     public void save(List<Expense> expenseList) throws IOException {
-        try (PrintWriter writer = new PrintWriter(new File("expenses.csv"))){
+        try (PrintWriter writer = new PrintWriter(new File("expenses.csv"))) {
             writer.println("Category, Amount, Note");
             for (Expense expense : expenseList) {
                 writer.println(expense.getCategory() + "," + expense.getAmount() + "," + expense.getNote());
